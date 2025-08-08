@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Proyecto Web Genérico</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f2f2f2;
+    }
+
+    header, footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #333;
+      color: white;
+    }
+
+    nav {
+      margin: 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    .contenido {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .imagenes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .imagenes img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border: 2px solid #ccc;
+    }
+
+    .tabla-section, .formulario, .lista-section, .calculadora {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table, th, td {
+      border: 1px solid #aaa;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .calculadora input {
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+
+      .imagenes {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mi Sitio Genérico</h1>
+    <p>Un sitio de ejemplo con HTML5, CSS y JS</p>
+  </header>
+
+  <nav>
+    <a href="#imagenes">imagenes</a>
+    <a href="#tabla">tabla</a>
+    <a href="#formulario">formulario</a>
+  </nav>
+
+  <main class="contenido">
+
+    <section class="imagenes" id="imagenes">
+      <img src="img1.jpg" alt="Imagen 1 genérica">
+      <img src="img2.jpg" alt="Imagen 2 genérica">
+      <img src="img3.jpg" alt="Imagen 3 genérica">
+    </section>
+
+    <section class="tabla-section" id="tabla">
+      <h2>Tabla de ejemplo</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Item A</td>
+            <td>$10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Item B</td>
+            <td>$20</td>
+            <td>5</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="formulario" id="formulario">
+      <h2>Formulario de contacto</h2>
+      <form>
+        <label>Nombre:
+          <input type="text" name="nombre" required>
+        </label>
+        <label>Email:
+          <input type="email" name="email" required>
+        </label>
+        <label>Motivo:
+          <select name="motivo">
+            <option value="consulta">Consulta</option>
+            <option value="reclamo">Reclamo</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <section class="lista-section">
+      <h2>Lista</h2>
+      <ul>
+        <li>elemento1</li>
+        <li>elemento2</li>
+        <li>elemento3</li>
+      </ul>
+    </section>
+
+    <section class="calculadora">
+      <h2>Calculadora</h2>
+      <form onsubmit="event.preventDefault(); calcular();">
+        <input type="number" id="num1" placeholder="Número 1" required>
+        <input type="number" id="num2" placeholder="Número 2" required>
+        <select id="operacion">
+          <option value="+">Sumar</option>
+          <option value="-">Restar</option>
+          <option value="*">Multiplicar</option>
+          <option value="/">Dividir</option>
+        </select>
+        <button type="submit">Calcular</button>
+      </form>
+      <p><strong>Resultado:</strong> <span id="resultado">-</span></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Juan Peleteyro</p>
+  </footer>
+
+  <script>
+    function calcular() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      const op = document.getElementById("operacion").value;
+      let res = 0;
+
+      if (isNaN(n1) || isNaN(n2)) {
+        alert("Por favor, ingrese números válidos.");
+        return;
+      }
+
+      switch(op) {
+        case "+": res = n1 + n2; break;
+        case "-": res = n1 - n2; break;
+        case "*": res = n1 * n2; break;
+        case "/": 
+          res = n2 !== 0 ? (n1 / n2) : "Error (división por cero)";
+          break;
+      }
+
+      document.getElementById("resultado").textContent = res;
+    }
+  </script>
+
+</body>
+</html>
